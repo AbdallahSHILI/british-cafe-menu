@@ -22,6 +22,9 @@ import IconThee from "../Components/Assets/thee.svg";
 import IconSalad from "../Components/Assets/Salade.svg";
 import IconTacos from "../Components/Assets/Tacos.svg";
 import IconSnacks from "../Components/Assets/Snacks.svg";
+import IconIcedCoffee from "../Components/Assets/IcedCoffee.svg";
+import IconCroissant from "../Components/Assets/Croissant.svg";
+import IconDessert from "../Components/Assets/Dessert.svg";
 
 import IconBreakFast from "../Components/Assets/Petit-déjeuner.svg";
 import img_cafeH from "../Components/Assets/Café.webp";
@@ -68,7 +71,7 @@ import img_wrap1 from "../Components/Assets/Malfouf_img_1.webp";
 export const iconMap = {
   1: IconCafe,
   2: IconThee,
-  3: IconMilkshake,
+  3: IconIcedCoffee,
   4: IconJus,
   5: IconJwajem,
   6: IconMilkshake,
@@ -78,8 +81,8 @@ export const iconMap = {
   10: IconCrepe,
   11: IconGaufre,
   12: IconPancake,
-  13: IconCrepe,
-  14: IconGaufre,
+  13: IconCroissant,
+  14: IconDessert,
   15: IconBreakFast,
   16: IconOmlette,
   17: IconWaffle,
