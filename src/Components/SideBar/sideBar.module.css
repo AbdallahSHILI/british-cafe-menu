@@ -1,0 +1,108 @@
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: -250px;
+  width: 250px;
+  height: calc(100vh - 60px);
+  background-color: white;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: left 0.3s ease;
+  z-index: 999;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+/* For Webkit browsers like Chrome/Safari */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+/* Add this to prevent body scroll when sidebar is open */
+.sidebar.open + body {
+  overflow: hidden;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.categoryItem {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  padding: 18px;
+  margin-left: 30px;
+}
+
+.categoryName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.categoryIcon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.categoryText {
+  flex: 1;
+}
+
+.subcategoriesList {
+  padding-left: 20px;
+}
+
+.subcategoryItem {
+  font-size: 1.1rem;
+  color: #666;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  font-weight: 500;
+}
+
+.subcategoryItem:hover {
+  color: var(--primary-color);
+}
+
+.arrow {
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+  margin-left: auto;
+}
+
+.arrow.expanded {
+  transform: rotate(180deg);
+}
+
+.homeItem {
+  padding: 15px 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.homeIcon {
+  width: 28px;
+  height: 28px;
+  margin-left: 5px;
+}
+
+.homeName {
+  margin-left: -30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

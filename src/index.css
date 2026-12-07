@@ -1,0 +1,24 @@
+:root {
+  /* British Cafe palette */
+  --primary-color: #a0472b; /* brick red */
+  --primary-light: #f6e3d8; /* light brick tint */
+  --secondary-color: #f5ecdd; /* warm cream (page background) */
+  --navy-color: #0f2747; /* sign navy */
+  --gold-color: #e0a83a; /* lamp amber */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--secondary-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}

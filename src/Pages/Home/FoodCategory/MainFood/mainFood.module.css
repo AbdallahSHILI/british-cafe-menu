@@ -1,0 +1,128 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--secondary-color);
+}
+
+.categories {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 60px 0 15px; /* was 15px 0 — extra top space so the overlay isn't clipped */
+  scrollbar-width: none;
+  background-color: var(--secondary-color);
+}
+
+.categories::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.categoryItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 75px;
+  padding: 10px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.iconWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  border-radius: 50%;
+  background-color: white;
+  margin-bottom: 8px;
+}
+
+.categoryIcon {
+  width: 45px;
+  height: 45px;
+  transition: transform 0.2s ease;
+}
+
+.categoryItem span {
+  font-size: 0.85rem;
+  color: #333;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Selected state */
+.categoryItem.selected {
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(160, 71, 43, 0.25);
+  transform: translateY(-2px);
+}
+
+.categoryItem.selected .iconWrapper {
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 12px rgba(160, 71, 43, 0.2);
+}
+
+.categoryItem.selected span {
+  color: white;
+}
+
+/* Hover state (only for non-selected items) */
+.categoryItem:not(.selected):hover .iconWrapper {
+  background-color: var(--primary-light);
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Hover effect */
+.categoryItem:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* For mobile devices */
+@media screen and (max-width: 768px) {
+  .categories {
+    gap: 10px;
+    padding: 48px 0 10px; /* enough clearance so the overlay isn't clipped by the scroll box */
+  }
+
+  .categoryItem {
+    min-width: 65px;
+  }
+
+  .categoryIcon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .categoryItem span {
+    font-size: 0.75rem;
+  }
+
+  .lottieOverlay {
+    top: -75px;
+    z-index: 999;
+    width: 75px;
+    height: 50px;
+  }
+}
+
+.categoryItem {
+  position: relative; /* needed so the overlay positions against this card */
+}
+
+.lottieOverlay {
+  position: absolute;
+  top: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 65px;
+  pointer-events: none;
+  z-index: 10;
+}
