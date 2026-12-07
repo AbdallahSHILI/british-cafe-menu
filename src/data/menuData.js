@@ -1,945 +1,883 @@
-import Crepe from "../Components/Assets/Crepe.svg";
-import Café from "../Components/Assets/CaféIcon.svg";
-import Gaufre from "../Components/Assets/Gauffre.svg";
-import Bubble from "../Components/Assets/bubble.svg";
-import Waffle from "../Components/Assets/Waffle.svg";
-import Jus from "../Components/Assets/Boissons.svg";
-import IceCream from "../Components/Assets/Ice_Cream.svg";
-import Malfouf from "../Components/Assets/Malfouf.svg";
-import Omlette from "../Components/Assets/Omlette.svg";
-import OmeletteHeader from "../Components/Assets/omeletteHeader.avif";
-import Jwajem from "../Components/Assets/Jwajem.svg";
-import CrepeHeader from "../Components/Assets/Crepe_img.webp";
-import GaufreHeader from "../Components/Assets/Gauffre_img.webp";
-import BubbleHeader from "../Components/Assets/Bubbles_img.webp";
-import WaffleHeader from "../Components/Assets/waffle.webp";
-import MalfoufHeader from "../Components/Assets/MalfoufBest.webp";
-import IceCreamHeader from "../Components/Assets/Rolled_IceCream.webp";
-import JusHeader from "../Components/Assets/aa.webp";
-import JwajemHeader from "../Components/Assets/Jwajem.webp";
-import CafeHeader from "../Components/Assets/Café.webp";
-import Pancake from "../Components/Assets/Pancake.svg";
-import PancakeHeader from "../Components/Assets/pancake_img.webp";
-import Milkshake from "../Components/Assets/Milkshake.svg";
-import MilkshakeHeader from "../Components/Assets/Milkshake_img.webp";
-import MojitoHeader from "../Components/Assets/Mojito.webp";
-import Mojito from "../Components/Assets/Mojito.svg";
-import GraniteHeader from "../Components/Assets/granit_img.jpg";
-import Granite from "../Components/Assets/Granite.svg";
+// British Cafe menu - prices are in DT.
+// Names and prices come from the printed menu (typos on the printed menu are corrected).
+// Works with the Tasty code as it is: only this file changed.
+// NOTE: the sub-menu keys "chocolat" / "naturel" are only technical names that the old
+// Tasty code accepts for a 2-button toggle; the buttons show the "title" text.
 
-// Import additional images for Modal
-import CrepeImage1 from "../Components/Assets/Crepe_img_1.webp";
-import CrepeImage2 from "../Components/Assets/Crepe_img_2.webp";
-import CrepeImage3 from "../Components/Assets/Crepe_img_3.webp";
-import CrepeImage4 from "../Components/Assets/Crepe_Thon.jpg";
+import IconCafe from "../Components/Assets/CaféIcon.svg";
+import IconMilkshake from "../Components/Assets/Milkshake.svg";
+import IconJus from "../Components/Assets/Boissons.svg";
+import IconGranite from "../Components/Assets/Granite.svg";
+import IconMojito from "../Components/Assets/Mojito.svg";
+import IconIceCream from "../Components/Assets/Ice_Cream.svg";
+import IconCrepe from "../Components/Assets/Crepe.svg";
+import IconGaufre from "../Components/Assets/Gauffre.svg";
+import IconPancake from "../Components/Assets/Pancake.svg";
+import IconJwajem from "../Components/Assets/Jwajem.svg";
+import IconOmlette from "../Components/Assets/Omlette.svg";
+import IconWaffle from "../Components/Assets/Waffle.svg";
+import IconMalfouf from "../Components/Assets/Malfouf.svg";
+import IconBubble from "../Components/Assets/bubble.svg";
+import IconThee from "../Components/Assets/thee.svg";
+import IconSalad from "../Components/Assets/Salade.svg";
+import IconTacos from "../Components/Assets/Tacos.svg";
+import IconSnacks from "../Components/Assets/Snacks.svg";
 
-import GaufreImage1 from "../Components/Assets/Gauffre_img_1.webp";
-import GaufreImage2 from "../Components/Assets/Gauffre_img_2.webp";
-import GaufreImage3 from "../Components/Assets/Gauffre_img_3.webp";
-
-import BubbleImage1 from "../Components/Assets/Bubbles_2.jpg";
-import BubbleImage2 from "../Components/Assets/Bubbles_1.jpg";
-
-import WaffleImage1 from "../Components/Assets/Waffle_Sucré_img_1.webp";
-import WaffleImage2 from "../Components/Assets/Waffle_Sucré_img_2.webp";
-import WaffleImage3 from "../Components/Assets/Waffle_Sucré_img_3.webp";
-import WaffleImage4 from "../Components/Assets/Waffle_salé_img_1.webp";
-import WaffleImage5 from "../Components/Assets/Waffle_salé_img_2.webp";
-import WaffleImage6 from "../Components/Assets/Waffle_salé_img_3.webp";
-
-import MalfoufImage1 from "../Components/Assets/Malfouf_img_1.webp";
-import MalfoufImage2 from "../Components/Assets/Malfouf_img_2.webp";
-import MalfoufImage3 from "../Components/Assets/Malfouf_img_3.webp";
-import MalfoufImage4 from "../Components/Assets/Malfouf_img_4.webp";
-
-import OmeletteImage1 from "../Components/Assets/omelette1.jpg";
-import OmeletteImage2 from "../Components/Assets/omelette2.jpg";
-import OmeletteImage3 from "../Components/Assets/omelette3.jpg";
-
-import IceCreamImage1 from "../Components/Assets/IceCream_img_1.webp";
-import IceCreamImage2 from "../Components/Assets/IceCream_img_2.webp";
-import IceCreamImage3 from "../Components/Assets/IceCream_img_3.webp";
-import IceCreamImage4 from "../Components/Assets/IceCream_yagh_img_1.webp";
-import IceCreamImage5 from "../Components/Assets/IceCream_yagh_img_2.webp";
-import IceCreamImage6 from "../Components/Assets/IceCream_yagh_img_3.webp";
-
-import JusImage1 from "../Components/Assets/Jus_img_1.webp";
-import JusImage2 from "../Components/Assets/Jus_img_2.webp";
-import JusImage3 from "../Components/Assets/Jus_img_3.webp";
-
-import JwajemImage1 from "../Components/Assets/Jus_img_1.webp";
-import JwajemImage2 from "../Components/Assets/Jus_img_1.webp";
-import JwajemImage3 from "../Components/Assets/Jus_img_1.webp";
-
-import CafeImage1 from "../Components/Assets/Café_img_1.webp";
-import CafeImage2 from "../Components/Assets/Café_img_2.webp";
-import CafeImage3 from "../Components/Assets/Café_img_3.webp";
-import CafeImage4 from "../Components/Assets/iced_Coffe.jpg";
-
-import PancakeImage1 from "../Components/Assets/Pancake_img_1.webp";
-import PancakeImage2 from "../Components/Assets/Pancake_img_2.webp";
-import PancakeImage3 from "../Components/Assets/Pancake_img_3.webp";
-
-import MilkshakeImage1 from "../Components/Assets/Milkshake_img_1.webp";
-import MilkshakeImage2 from "../Components/Assets/Milkshake_img_2.webp";
-import MilkshakeImage3 from "../Components/Assets/Milkshake_img_3.webp";
-
-import MojitoImage1 from "../Components/Assets/Mojito_img_1.webp";
-import MojitoImage2 from "../Components/Assets/Mojito_img_2.webp";
-import MojitoImage3 from "../Components/Assets/Mojito_img_3.webp";
-import MojitoImage4 from "../Components/Assets/Mojitou_Red.jpg";
-
-import GraniteImage1 from "../Components/Assets/granit_img.jpg";
-import GraniteImage2 from "../Components/Assets/granite_img2.avif";
-import GraniteImage3 from "../Components/Assets/granite_img3.avif";
+import IconBreakFast from "../Components/Assets/Petit-déjeuner.svg";
+import img_cafeH from "../Components/Assets/Café.webp";
+import img_cafe1 from "../Components/Assets/Café_img_1.webp";
+import img_cafe2 from "../Components/Assets/Café_img_2.webp";
+import img_cafe3 from "../Components/Assets/Café_img_3.webp";
+import img_iced from "../Components/Assets/iced_Coffe.jpg";
+import img_jusH from "../Components/Assets/aa.webp";
+import img_jus1 from "../Components/Assets/Jus_img_1.webp";
+import img_jus2 from "../Components/Assets/Jus_img_2.webp";
+import img_jus3 from "../Components/Assets/Jus_img_3.webp";
+import img_granit from "../Components/Assets/granit_img.jpg";
+import img_shakeH from "../Components/Assets/Milkshake_img.webp";
+import img_shake1 from "../Components/Assets/Milkshake_img_1.webp";
+import img_shake2 from "../Components/Assets/Milkshake_img_2.webp";
+import img_shake3 from "../Components/Assets/Milkshake_img_3.webp";
+import img_mojitoH from "../Components/Assets/Mojito.webp";
+import img_mojito2 from "../Components/Assets/Mojito_img_2.webp";
+import img_mojito3 from "../Components/Assets/Mojito_img_3.webp";
+import img_mojitoRed from "../Components/Assets/Mojitou_Red.jpg";
+import img_british from "../Components/Assets/BritishHeader.jpg";
+import img_glace1 from "../Components/Assets/IceCream_yagh_img_1.webp";
+import img_glace2 from "../Components/Assets/IceCream_yagh_img_2.webp";
+import img_glace3 from "../Components/Assets/IceCream_yagh_img_3.webp";
+import img_glace4 from "../Components/Assets/IceCream_img_3.webp";
+import img_crepeH from "../Components/Assets/Crepe_img.webp";
+import img_crepe1 from "../Components/Assets/Crepe_img_1.webp";
+import img_crepe2 from "../Components/Assets/Crepe_img_2.webp";
+import img_crepeThon from "../Components/Assets/Crepe_Thon.jpg";
+import img_gaufreH from "../Components/Assets/Gauffre_img.webp";
+import img_gaufre1 from "../Components/Assets/Gauffre_img_1.webp";
+import img_gaufre2 from "../Components/Assets/Gauffre_img_2.webp";
+import img_gaufre3 from "../Components/Assets/Gauffre_img_3.webp";
+import img_pancakeH from "../Components/Assets/pancake_img.webp";
+import img_pancake1 from "../Components/Assets/Pancake_img_1.webp";
+import img_pancake2 from "../Components/Assets/Pancake_img_2.webp";
+import img_pancake3 from "../Components/Assets/Pancake_img_3.webp";
+import img_omelette2 from "../Components/Assets/omelette2.jpg";
+import img_omelette1 from "../Components/Assets/omelette1.jpg";
+import img_omelette3 from "../Components/Assets/omelette3.jpg";
+import img_wrapH from "../Components/Assets/MalfoufBest.webp";
+import img_wrap1 from "../Components/Assets/Malfouf_img_1.webp";
 
 export const iconMap = {
-  1: Crepe,
-  2: Gaufre,
-  3: Bubble,
-  4: Waffle,
-  5: Malfouf,
-  6: Omlette,
-  7: IceCream,
-  8: Jus,
-  9: Jwajem,
-  10: Café,
-  11: Pancake,
-  12: Milkshake,
-  13: Mojito,
-  14: Granite,
+  1: IconCafe,
+  2: IconThee,
+  3: IconMilkshake,
+  4: IconJus,
+  5: IconJwajem,
+  6: IconMilkshake,
+  7: IconMojito,
+  8: IconJus,
+  9: IconIceCream,
+  10: IconCrepe,
+  11: IconGaufre,
+  12: IconPancake,
+  13: IconCrepe,
+  14: IconGaufre,
+  15: IconBreakFast,
+  16: IconOmlette,
+  17: IconWaffle,
+  18: IconSnacks,
+  19: IconTacos,
+  20: IconSalad,
 };
 
 export const menuData = {
   1: {
-    category: "Crêpe",
+    category: "Café",
     icon: iconMap[1],
-    headerImage: CrepeHeader,
-    ModalImages: [CrepeImage1, CrepeImage2, CrepeImage3, CrepeImage4],
-    subcategories: {
-      sweet: {
-        title: "Sucrée",
-        items: [
-          {
-            id: "s1",
-            name: "Chocolat",
-            price: "7.500",
-          },
-          {
-            id: "s2",
-            name: "Nutella",
-            price: "9.000",
-          },
-          {
-            id: "s3",
-            name: "Nutella Banane",
-            price: "10.000",
-          },
-          {
-            id: "s5",
-            name: "Speculoos",
-            price: "10.000",
-          },
-          {
-            id: "s6",
-            name: "Fruits Secs",
-            price: "10.000",
-          },
-          {
-            id: "s7",
-            name: "British",
-            price: "12.000",
-          }   
-        ],
-      },
-      savory: {
-        title: "Salée",
-        items: [
-          {
-            id: "sv1",
-            name: "Thon",
-            price: "7.500",
-            ingredients: "Thon / Fromage / Sauce piquante",
-          },
-          {
-            id: "sv2",
-            name: "Salami",
-            price: "7.500",
-            ingredients: "Salami / Fromage / Sauce piquante",
-          },
-          {
-            id: "sv3",
-            name: "Jambon",
-            price: "7.500",
-            ingredients: "Jambon / Fromage / Sauce piquante",
-          },
-          {
-            id: "sv4",
-            name: "Tunisienne",
-            price: "8.500",
-            ingredients: "Thon / Fromage / Sauce piquante / Œuf",
-          },
-          {
-            id: "sv5",
-            name: "Spéciale",
-            price: "10.500",
-            ingredients:
-              "Thon / Salami / Jambon / Fromage / Œuf / Sauce piquante ",
-          },
-          {
-            id: "sv6",
-            name: "Tasty",
-            price: "10.500",
-            ingredients:
-              "Escalope / Fromage / Légumes grillés / Sauce piquante",
-          },
-          {
-            id: "sv7",
-            name: "Pizza",
-            price: "13.000",
-            ingredients: "Sauce pizza / Fromage Arbi / Thon / Salade",
-          },
-        ],
-      },
-    },
-  },
-  2: {
-    category: "Gaufre",
-    icon: iconMap[2],
-    headerImage: GaufreHeader,
-    ModalImages: [GaufreImage1, GaufreImage2, GaufreImage3],
-    subcategories: {
-      sweet: {
-        title: "Sucrée",
-        items: [
-          {
-            id: "s1",
-            name: "Chocolat",
-            price: "7.500",
-          },
-          {
-            id: "s2",
-            name: "Fruits Secs",
-            price: "10.000",
-          },
-          {
-            id: "s3",
-            name: "Banane",
-            price: "10.000",
-          },
-          {
-            id: "s4",
-            name: "Oreo",
-            price: "10.000",
-          },
-          {
-            id: "s5",
-            name: "Speculoos",
-            price: "10.000",
-          },
-          {
-            id: "s6",
-            name: "Ferrero",
-            price: "12.000",
-          },
-          {
-            id: "s7",
-            name: "Snickers",
-            price: "12.000",
-          },
-          {
-            id: "s8",
-            name: "Kinder Bueno",
-            price: "12.000",
-          },
-          {
-            id: "s9",
-            name: "Mars",
-            price: "12.000",
-          },
-          {
-            id: "s10",
-            name: "Tasty",
-            price: "13.000",
-            ingredients: "Chocolat / Banane / Fruits secs / Chantilly",
-          },
-          {
-            id: "s11",
-            name: "Pistache",
-            price: "15.000",
-          },
-        ],
-      },
-      savory: {
-        title: "Salée",
-        items: [
-          {
-            id: "sv1",
-            name: "Thon",
-            price: "8.000",
-            ingredients: "Thon / Fromage / Sauce piquante",
-          },
-          {
-            id: "sv2",
-            name: "Salami",
-            price: "8.000",
-            ingredients: "Salami / Fromage / Sauce piquante",
-          },
-          {
-            id: "sv3",
-            name: "Jambon",
-            price: "8.000",
-            ingredients: "Jambon / Fromage / Sauce piquante",
-          },
-          {
-            id: "sv4",
-            name: "Escalope",
-            price: "10.500",
-            ingredients: "Escalope / Fromage / Sauce piquante",
-          },
-          {
-            id: "sv5",
-            name: "Tasty",
-            price: "10.500",
-            ingredients: "Jambon / Salami / Thon / Fromage / Sauce piquante",
-          },
-        ],
-      },
-    },
-  },
-  3: {
-    category: "Bubbles",
-    icon: iconMap[3],
-    headerImage: BubbleHeader,
-    ModalImages: [BubbleImage1, BubbleImage2],
-    subcat: "SweetOnly",
+    headerImage: img_cafeH,
+    ModalImages: [img_cafeH, img_cafe1, img_cafe2, img_cafe3],
     items: [
       {
-        id: "b1",
-        name: "Chocolat",
-        price: "8.000",
+        id: "i1",
+        name: "Express",
+        price: "2.800 DT",
       },
       {
-        id: "b2",
-        name: "Ice",
-        price: "11.000",
+        id: "i2",
+        name: "Express Nestlé",
+        price: "3.500 DT",
       },
       {
-        id: "b3",
-        name: "Oreo",
-        price: "10.000",
+        id: "i3",
+        name: "Capucin",
+        price: "3.000 DT",
       },
       {
-        id: "b4",
-        name: "Bubble Speculoos",
-        price: "10.000",
+        id: "i4",
+        name: "Cappuccino",
+        price: "5.500 DT",
       },
       {
-        id: "b5",
-        name: "Bubble Fruits Secs",
-        price: "10.000",
+        id: "i5",
+        name: "Americano",
+        price: "3.900 DT",
       },
       {
-        id: "b6",
-        name: "Banane",
-        price: "10.000",
+        id: "i6",
+        name: "Café Turc",
+        price: "3.300 DT",
       },
       {
-        id: "b7",
-        name: "Tasty",
-        price: "15.000",
-        ingredients: "Chocolat / Fruits secs / Oreo / Speculoos / Ice",
+        id: "i7",
+        name: "Latte",
+        price: "3.300 DT",
       },
       {
-        id: "b8",
-        name: "Pistache",
-        price: "15.000",
+        id: "i8",
+        name: "Milk Chocolate",
+        price: "3.000 DT",
+      },
+      {
+        id: "i9",
+        name: "Hot Chocolate",
+        price: "6.000 DT",
+      },
+      {
+        id: "i10",
+        name: "Suppléments",
+        price: "",
+        ingredients: "Arôme 1.000 DT / Nestlé 1.000 DT",
+      },
+    ],
+  },
+  2: {
+    category: "Thé & Infusions",
+    icon: iconMap[2],
+    headerImage: img_cafe3,
+    ModalImages: [img_cafe3],
+    items: [
+      {
+        id: "i1",
+        name: "Infusion",
+        price: "3.000 DT",
+      },
+      {
+        id: "i2",
+        name: "Tisane",
+        price: "2.500 DT",
+      },
+    ],
+  },
+  3: {
+    category: "Iced Coffee",
+    icon: iconMap[3],
+    headerImage: img_iced,
+    ModalImages: [img_iced],
+    items: [
+      {
+        id: "i1",
+        name: "Ice Latte",
+        price: "6.500 DT",
+      },
+      {
+        id: "i2",
+        name: "Ice Americano",
+        price: "5.500 DT",
+      },
+      {
+        id: "i3",
+        name: "Ice Spanish Latte",
+        price: "7.000 DT",
+      },
+      {
+        id: "i4",
+        name: "Ice Mocha",
+        price: "8.000 DT",
+      },
+      {
+        id: "i5",
+        name: "Frappuccino",
+        price: "9.500 DT",
+      },
+      {
+        id: "i6",
+        name: "Suppléments",
+        price: "",
+        ingredients: "Arôme 1.000 DT / Nestlé 1.000 DT",
       },
     ],
   },
   4: {
-    category: "Waffle",
+    category: "Jus Naturels",
     icon: iconMap[4],
-    headerImage: WaffleHeader,
-    ModalImages: [
-      WaffleImage1,
-      WaffleImage2,
-      WaffleImage3,
-      WaffleImage4,
-      WaffleImage5,
-      WaffleImage6,
-    ],
-    subcategories: {
-      sweet: {
-        title: "Sucrée",
-        items: [
-          {
-            id: "ws1",
-            name: "Kids",
-            price: "7.500",
-            ingredients: "Chocolat / Croquette / Chantilly",
-          },
-          {
-            id: "ws2",
-            name: "Banane",
-            price: "10.000",
-            ingredients: "Chocolat / Banane / Chantilly",
-          },
-          {
-            id: "ws3",
-            name: "Fruits Secs",
-            price: "10.000",
-            ingredients: "Chocolat / Fruits secs / Chantilly",
-          },
-          {
-            id: "ws4",
-            name: "Ice",
-            price: "11.000",
-            ingredients: "Chocolat / 2 Boules Glaces / Chantilly",
-          },
-          {
-            id: "ws5",
-            name: "Speculoos",
-            price: "13.000",
-            ingredients:
-              "Chocolat / Boule Glace / Biscuit speculoos / Speculoos / Chantilly",
-          },
-          {
-            id: "ws6",
-            name: "Oreo",
-            price: "13.000",
-            ingredients:
-              "Chocolat / Boule Glace / Biscuit Oreo / Oreo / Chantilly",
-          },
-          {
-            id: "ws7",
-            name: "Frrero",
-            price: "15.000",
-            ingredients: "Chocolat / Boule Glace / Frrero / Chantilly",
-          },
-          {
-            id: "ws8",
-            name: "Snickers",
-            price: "15.000",
-            ingredients:
-              "Chocolat / Boule Glace / Snickers / Caramel / Chantilly",
-          },
-          {
-            id: "ws9",
-            name: "Mars",
-            price: "15.000",
-            ingredients: "Chocolat / Boule Glace / Mars / Caramel / Chantilly",
-          },
-          {
-            id: "ws10",
-            name: "Kinder Bueno",
-            price: "15.000",
-            ingredients: "Chocolat / Boule Glace / Kinder Bueno / Chantilly",
-          },
-          {
-            id: "ws11",
-            name: "Pistache",
-            price: "15.000",
-            ingredients: "Chocolat / Boule Glace / Pistache / Chantilly",
-          },
-        ],
-      },
-      savory: {
-        title: "Salée",
-        items: [
-          {
-            id: "wv1",
-            name: "Thon",
-            price: "8.000",
-            ingredients: "Thon / Fromage / Salade / Sauce piquante ",
-          },
-          {
-            id: "wv2",
-            name: "Salami",
-            price: "8.000",
-            ingredients: "Salami / Fromage / Salade / Sauce piquante  ",
-          },
-          {
-            id: "wv3",
-            name: "Jambon",
-            price: "8.000",
-            ingredients: "Jambon / Fromage / Salade / Sauce piquante ",
-          },
-          {
-            id: "wv4",
-            name: "Escalope",
-            price: "10.500",
-            ingredients: "Escalope / Fromage / Sauce piquante",
-          },
-          {
-            id: "wv5",
-            name: "Tasty",
-            price: "10.500",
-            ingredients: "Jambon / Salami / Thon / Fromage / Sauce piquante",
-          },
-        ],
-      },
-    },
-  },
-  5: {
-    category: "Malfouf",
-    icon: iconMap[5],
-    headerImage: MalfoufHeader,
-    ModalImages: [MalfoufImage1, MalfoufImage2, MalfoufImage3, MalfoufImage4],
-    subcat: "SavoryOnly",
+    headerImage: img_jusH,
+    ModalImages: [img_jus1, img_jus2, img_jus3],
     items: [
       {
-        id: "m1",
-        name: "Malfouf Thon",
-        price: "6.500",
-        ingredients: "Thon / Fromage / Sauce piquante",
+        id: "i1",
+        name: "Orange",
+        price: "3.600 DT",
       },
       {
-        id: "m2",
-        name: "Malfouf Salami",
-        price: "6.500",
-        ingredients: "Salami / Fromage / Sauce piquante",
+        id: "i2",
+        name: "Limonade",
+        price: "3.500 DT",
       },
       {
-        id: "m3",
-        name: "Malfouf Jambon",
-        price: "6.500",
-        ingredients: "Jambon / Fromage / Sauce piquante ",
+        id: "i3",
+        name: "Kiwi",
+        price: "5.000 DT",
       },
       {
-        id: "m4",
-        name: "Malfouf Escalope",
-        price: "8.000",
-        ingredients: "Escalope / Fromage / Légumes grillés / Sauce piquante ",
+        id: "i4",
+        name: "Banane",
+        price: "6.000 DT",
       },
       {
-        id: "m5",
-        name: "Malfouf Spécial",
-        price: "8.000",
-        ingredients: " Thon / Salami / Jambon / Fromage / Sauce piquante ",
+        id: "i5",
+        name: "Ananas",
+        price: "3.700 DT",
+      },
+      {
+        id: "i6",
+        name: "Mango",
+        price: "3.700 DT",
+      },
+      {
+        id: "i7",
+        name: "Fraise",
+        price: "4.700 DT",
+      },
+      {
+        id: "i8",
+        name: "Framboise",
+        price: "5.000 DT",
+      },
+    ],
+  },
+  5: {
+    category: "Jwajem",
+    icon: iconMap[5],
+    headerImage: img_granit,
+    ModalImages: [img_granit],
+    items: [
+      {
+        id: "i1",
+        name: "Mini",
+        price: "5.500 DT",
+      },
+      {
+        id: "i2",
+        name: "Moyen",
+        price: "7.300 DT",
+      },
+      {
+        id: "i3",
+        name: "Maxi",
+        price: "9.500 DT",
       },
     ],
   },
   6: {
-    category: "Omelette",
-    icon: iconMap[6], // add an Omelette icon import + map entry if you have one
-    headerImage: OmeletteHeader, // add an Omelette header image import if you have one
-    ModalImages: [OmeletteImage1, OmeletteImage2, OmeletteImage3], // add Omelette images if available
+    category: "Smoothies",
+    icon: iconMap[6],
+    headerImage: img_shakeH,
+    ModalImages: [img_shake1, img_shake2, img_shake3],
     items: [
       {
-        id: "o1",
-        name: "Thon",
-        price: "8.000",
+        id: "i1",
+        name: "Smoothie",
+        price: "8.000 DT",
       },
       {
-        id: "o2",
-        name: "Salami",
-        price: "8.000",
-      },
-      {
-        id: "o3",
-        name: "Jambon",
-        price: "8.000",
-      },
-      {
-        id: "o4",
-        name: "Escalope",
-        price: "10.500",
-      },
-      {
-        id: "o5",
-        name: "Spéciale",
-        price: "10.500",
+        id: "i2",
+        name: "Smoothie Cookies",
+        price: "9.000 DT",
       },
     ],
   },
   7: {
-    category: "Ice_Cream",
+    category: "Cocktails",
     icon: iconMap[7],
-    headerImage: IceCreamHeader,
-    ModalImages: [
-      IceCreamImage1,
-      IceCreamImage2,
-      IceCreamImage3,
-      IceCreamImage4,
-      IceCreamImage5,
-      IceCreamImage6,
-    ],
-    subcat: "SweetOnly",
+    headerImage: img_mojitoH,
+    ModalImages: [img_mojitoH, img_mojito2, img_mojito3, img_mojitoRed],
     items: [
       {
-        id: "r1",
-        name: "Arôme Café",
-        price: "6.000",
+        id: "i1",
+        name: "Simple",
+        price: "6.500 DT",
       },
       {
-        id: "r2",
-        name: "Fruits au choix",
-        price: "7.000",
+        id: "i2",
+        name: "British",
+        price: "9.500 DT",
       },
       {
-        id: "r3",
-        name: "Chocolat au choix",
-        price: "8.000",
+        id: "i3",
+        name: "Mojito Blue",
+        price: "8.000 DT",
       },
       {
-        id: "r4",
-        name: "Pistach",
-        price: "9.500",
+        id: "i4",
+        name: "Verger",
+        price: "6.500 DT",
       },
       {
-        id: "r5",
-        name: "Yaourt Glacé Petit",
-        price: "6.000",
+        id: "i5",
+        name: "Red",
+        price: "8.000 DT",
       },
       {
-        id: "r6",
-        name: "Yaourt Glacé Grand",
-        price: "8.000",
-      },
-      {
-        id: "r7",
-        name: "Chocolat Glacé/Chaud",
-        price: "7.000",
+        id: "i6",
+        name: "Fruit Rouge",
+        price: "8.000 DT",
       },
     ],
   },
   8: {
-    category: "Jus",
+    category: "Soft Drinks",
     icon: iconMap[8],
-    headerImage: JusHeader,
-    ModalImages: [JusImage1, JusImage2, JusImage3],
+    headerImage: img_british,
+    ModalImages: [img_british],
     items: [
       {
-        id: "j1",
-        name: "Jus Citron",
-        price: "4.500",
-      },
-      // {
-      //   id: "j2",
-      //   name: "Jus Orange",
-      //   price: "4.500",
-      // },
-      {
-        id: "j3",
-        name: "Jus Fraise",
-        price: "8.000",
+        id: "i1",
+        name: "Water 1L",
+        price: "2.300 DT",
       },
       {
-        id: "j4",
-        name: "Jus Kiwi",
-        price: "8.000",
+        id: "i2",
+        name: "Water 0.5L",
+        price: "1.400 DT",
       },
       {
-        id: "j5",
-        name: "Jus Banane",
-        price: "8.000",
-      },
-      {
-        id: "j6",
-        name: "Cocktail",
-        price: "10.000",
-      },
-      {
-        id: "d1",
-        name: "Eau Minérale",
-        price: "1.200",
-      },
-      {
-        id: "d2",
-        name: "Boisson Gazeuse",
-        price: "3.500",
+        id: "i3",
+        name: "Canette Soda",
+        price: "3.500 DT",
       },
     ],
   },
   9: {
-    category: "Jwajem",
+    category: "Glaces",
     icon: iconMap[9],
-    headerImage: JwajemHeader,
-    ModalImages: [JwajemImage1, JwajemImage2, JwajemImage3],
-    subcat: "SweetOnly",
+    headerImage: img_glace1,
+    ModalImages: [img_glace1, img_glace2, img_glace3, img_glace4],
     subcategories: {
       chocolat: {
-        title: "Chocolat",
+        title: "Glaces",
         items: [
           {
-            id: "jc1",
-            name: "Petit",
-            price: "7.500",
+            id: "s1",
+            name: "1 Boule",
+            price: "3.000 DT",
           },
           {
-            id: "jc2",
-            name: "Moyen",
-            price: "9.000",
+            id: "s2",
+            name: "2 Boules",
+            price: "5.000 DT",
           },
           {
-            id: "jc3",
-            name: "Grand",
-            price: "11.500",
+            id: "s3",
+            name: "3 Boules",
+            price: "7.000 DT",
+          },
+          {
+            id: "s4",
+            name: "British",
+            price: "10.000 DT",
           },
         ],
       },
       naturel: {
-        title: "Naturel",
+        title: "Boule à Boule",
         items: [
           {
-            id: "jn1",
-            name: "Petit",
-            price: "6.500",
+            id: "s1",
+            name: "Nutella",
+            price: "9.000 DT",
           },
           {
-            id: "jn2",
-            name: "Moyen",
-            price: "8.000",
+            id: "s2",
+            name: "Chocolat",
+            price: "7.000 DT",
           },
           {
-            id: "jn3",
-            name: "Grand",
-            price: "10.500",
-          },
-        ],
-      },
-      other: {
-        title: "Autres",
-        items: [
-          {
-            id: "js1",
-            name: "Kids",
-            price: "5.000",
+            id: "s3",
+            name: "Fruits Secs",
+            price: "9.000 DT",
           },
           {
-            id: "js2",
-            name: "Oreo",
-            price: "9.000",
-          },
-          {
-            id: "js3",
-            name: "Speculoos",
-            price: "9.000",
-          },
-          {
-            id: "js4",
-            name: "Chantilly",
-            price: "9.000",
-          },
-          {
-            id: "js5",
-            name: "Nuttela",
-            price: "9.000",
+            id: "s4",
+            name: "Ice Tail",
+            price: "9.000 DT",
           },
         ],
       },
     },
   },
   10: {
-    category: "Café",
+    category: "Crêpes",
     icon: iconMap[10],
-    headerImage: CafeHeader,
-    ModalImages: [CafeImage1, CafeImage2, CafeImage3, CafeImage4],
-    items: [
-      {
-        id: "c1",
-        name: "Express",
-        price: "3.000",
+    headerImage: img_crepeH,
+    ModalImages: [img_crepeH, img_crepe1, img_crepe2, img_crepeThon],
+    subcategories: {
+      chocolat: {
+        title: "Sucrée",
+        items: [
+          {
+            id: "s1",
+            name: "Nutella",
+            price: "9.000 DT",
+          },
+          {
+            id: "s2",
+            name: "Nutella Banane",
+            price: "10.000 DT",
+          },
+          {
+            id: "s3",
+            name: "Spéculoos",
+            price: "9.000 DT",
+          },
+          {
+            id: "s4",
+            name: "Fruits Secs",
+            price: "10.000 DT",
+          },
+          {
+            id: "s5",
+            name: "Chocolat",
+            price: "7.500 DT",
+          },
+          {
+            id: "s6",
+            name: "British",
+            price: "12.000 DT",
+          },
+          {
+            id: "s7",
+            name: "Crêpe Tagliatelle",
+            price: "9.000 DT",
+          },
+          {
+            id: "s8",
+            name: "Crêpe Fruits",
+            price: "10.000 DT",
+          },
+          {
+            id: "s9",
+            name: "Crêpe Sushi (Nutella)",
+            price: "8.000 DT",
+          },
+          {
+            id: "s10",
+            name: "Crêpe Sushi (Fruits Secs)",
+            price: "9.000 DT",
+          },
+          {
+            id: "s11",
+            name: "Fruit (Banane ou Fraise)",
+            price: "9.000 DT",
+          },
+          {
+            id: "s12",
+            name: "Crêpe Nature",
+            price: "5.500 DT",
+          },
+          {
+            id: "s13",
+            name: "Suppléments sucrés",
+            price: "",
+            ingredients:
+              "Nutella 3.500 DT / Fruits Secs 3.500 DT / Chocolat 1.500 DT / Boule Glace 1.500 DT",
+          },
+        ],
       },
-      {
-        id: "c2",
-        name: "Café au lait",
-        price: "4.000",
+      naturel: {
+        title: "Salée",
+        items: [
+          {
+            id: "s1",
+            name: "Thon",
+            price: "8.000 DT",
+          },
+          {
+            id: "s2",
+            name: "Jambon",
+            price: "7.000 DT",
+          },
+          {
+            id: "s3",
+            name: "Escalope",
+            price: "9.500 DT",
+          },
+          {
+            id: "s4",
+            name: "Escalope Panée",
+            price: "10.000 DT",
+          },
+          {
+            id: "s5",
+            name: "Suppléments salés",
+            price: "",
+            ingredients:
+              "Jambon / Salami 1.500 DT / Frites 1.500 DT / Fromage 1.500 DT",
+          },
+        ],
       },
-      {
-        id: "c3",
-        name: "Capuccin",
-        price: "4.000",
-      },
-      {
-        id: "c4",
-        name: "Américain",
-        price: "4.000",
-      },
-      {
-        id: "c5",
-        name: "Capuccino",
-        price: "5.000",
-      },
-      {
-        id: "c6",
-        name: "Café Glacé",
-        price: "7.000",
-      },
-      {
-        id: "c7",
-        name: "Café Glacé Caramel",
-        price: "7.000",
-      },
-      {
-        id: "c8",
-        name: "Café Glacé Vanille",
-        price: "7.000",
-      },
-    ],
+    },
   },
   11: {
-    category: "Pancake",
+    category: "Gaufres",
     icon: iconMap[11],
-    headerImage: PancakeHeader,
-    ModalImages: [PancakeImage1, PancakeImage2, PancakeImage3],
-    subcat: "SweetOnly",
+    headerImage: img_gaufreH,
+    ModalImages: [img_gaufreH, img_gaufre1, img_gaufre2, img_gaufre3],
     items: [
       {
-        id: "s1",
+        id: "i1",
+        name: "Nutella",
+        price: "9.000 DT",
+      },
+      {
+        id: "i2",
+        name: "Nutella Banane",
+        price: "10.000 DT",
+      },
+      {
+        id: "i3",
+        name: "Spéculoos",
+        price: "9.000 DT",
+      },
+      {
+        id: "i4",
         name: "Chocolat",
-        price: "8.000",
+        price: "7.000 DT",
       },
       {
-        id: "s2",
+        id: "i5",
+        name: "Fruits",
+        price: "10.000 DT",
+      },
+      {
+        id: "i6",
         name: "Fruits Secs",
-        price: "10.000",
+        price: "10.000 DT",
       },
       {
-        id: "s3",
-        name: "Banane",
-        price: "10.000",
-      },
-      {
-        id: "s4",
-        name: "Oreo",
-        price: "10.000",
-      },
-      {
-        id: "s5",
-        name: "Speculoos",
-        price: "10.000",
-      },
-      {
-        id: "s6",
-        name: "Ferrero",
-        price: "12.000",
-      },
-      {
-        id: "s7",
-        name: "Snickers",
-        price: "12.000",
-      },
-      {
-        id: "s8",
-        name: "Kinder Bueno",
-        price: "12.000",
-      },
-      {
-        id: "s9",
-        name: "Mars",
-        price: "12.000",
-      },
-      {
-        id: "s10",
-        name: "Tasty",
-        price: "15.000",
-      },
-      {
-        id: "s11",
-        name: "Pistache",
-        price: "15.000",
+        id: "i7",
+        name: "Suppléments sucrés",
+        price: "",
+        ingredients:
+          "Nutella 3.500 DT / Fruits Secs 3.500 DT / Chocolat 1.500 DT / Boule Glace 1.500 DT",
       },
     ],
   },
   12: {
-    category: "Milkshake",
+    category: "Pancake (3 pièces)",
     icon: iconMap[12],
-    headerImage: MilkshakeHeader,
-    ModalImages: [MilkshakeImage1, MilkshakeImage2, MilkshakeImage3],
-    subcat: "SweetOnly",
+    headerImage: img_pancakeH,
+    ModalImages: [img_pancakeH, img_pancake1, img_pancake2, img_pancake3],
     items: [
       {
-        id: "mlk1",
-        name: "Chocolat",
-        price: "8.000",
-      },
-      {
-        id: "mlk2",
-        name: "Fraise",
-        price: "8.000",
-      },
-      {
-        id: "mlk3",
-        name: "Vanille",
-        price: "8.000",
-      },
-      {
-        id: "mlk4",
-        name: "Speculoos",
-        price: "9.500",
-      },
-      {
-        id: "mlk5",
-        name: "Oreo",
-        price: "9.500",
-      },
-      {
-        id: "mlk6",
+        id: "i1",
         name: "Nutella",
-        price: "9.500",
+        price: "9.000 DT",
       },
       {
-        id: "mlk7",
-        name: "Snickers",
-        price: "9.500",
+        id: "i2",
+        name: "Fruits Secs",
+        price: "9.000 DT",
       },
       {
-        id: "mlk8",
-        name: "Mars",
-        price: "9.500",
+        id: "i3",
+        name: "Chocolat",
+        price: "7.000 DT",
       },
       {
-        id: "mlk9",
-        name: "Kinder Bueno",
-        price: "9.500",
+        id: "i4",
+        name: "British",
+        price: "12.000 DT",
+      },
+      {
+        id: "i5",
+        name: "Suppléments sucrés",
+        price: "",
+        ingredients:
+          "Nutella 3.500 DT / Fruits Secs 3.500 DT / Chocolat 1.500 DT / Boule Glace 1.500 DT",
       },
     ],
   },
   13: {
-    category: "Mojito",
+    category: "Croissant",
     icon: iconMap[13],
-    headerImage: MojitoHeader,
-    ModalImages: [MojitoImage1, MojitoImage2, MojitoImage3, MojitoImage4],
+    headerImage: img_british,
+    ModalImages: [img_british],
+    subcategories: {
+      chocolat: {
+        title: "Sucré",
+        items: [
+          {
+            id: "s1",
+            name: "Croissant Nature",
+            price: "2.000 DT",
+          },
+          {
+            id: "s2",
+            name: "Nutella",
+            price: "6.500 DT",
+          },
+          {
+            id: "s3",
+            name: "Fruits Secs",
+            price: "7.500 DT",
+          },
+          {
+            id: "s4",
+            name: "British",
+            price: "8.500 DT",
+          },
+          {
+            id: "s5",
+            name: "Ice",
+            price: "6.500 DT",
+          },
+          {
+            id: "s6",
+            name: "Suppléments sucrés",
+            price: "",
+            ingredients:
+              "Nutella 3.500 DT / Fruits Secs 3.500 DT / Chocolat 1.500 DT / Boule Glace 1.500 DT",
+          },
+        ],
+      },
+      naturel: {
+        title: "Salé",
+        items: [
+          {
+            id: "s1",
+            name: "Croissant Jambon",
+            price: "6.000 DT",
+          },
+          {
+            id: "s2",
+            name: "Escalope",
+            price: "6.500 DT",
+          },
+          {
+            id: "s3",
+            name: "Escalope Panée",
+            price: "6.500 DT",
+          },
+          {
+            id: "s4",
+            name: "Suppléments salés",
+            price: "",
+            ingredients:
+              "Jambon / Salami 1.500 DT / Frites 1.500 DT / Fromage 1.500 DT",
+          },
+        ],
+      },
+    },
+  },
+  14: {
+    category: "Desserts",
+    icon: iconMap[14],
+    headerImage: img_british,
+    ModalImages: [img_british],
     items: [
       {
-        id: "m1",
-        name: "Virgin",
-        price: "8.000",
+        id: "i1",
+        name: "Tiramisu",
+        price: "5.500 DT",
       },
       {
-        id: "m2",
-        name: "Bleu",
-        price: "9.000",
+        id: "i2",
+        name: "Cheesecake",
+        price: "7.000 DT",
       },
       {
-        id: "m3",
-        name: "Framboise",
-        price: "9.000",
+        id: "i3",
+        name: "Fondant",
+        price: "5.500 DT",
+      },
+      {
+        id: "i4",
+        name: "Gâteau Délice Banane",
+        price: "5.500 DT",
+        ingredients: "Pâte d'amande",
       },
     ],
   },
-  14: {
-    category: "Granite",
-    icon: iconMap[14],
-    headerImage: GraniteHeader,
-    ModalImages: [GraniteImage1, GraniteImage2, GraniteImage3],
+  15: {
+    category: "Petit-Déj",
+    icon: iconMap[15],
+    headerImage: img_british,
+    ModalImages: [img_british],
     items: [
       {
-        id: "Gr1",
-        name: "Kiwi",
-        price: "3.500",
+        id: "i1",
+        name: "Good Morning",
+        price: "7.000 DT",
+        ingredients: "Croissant nature / Eau 0.5L / Jus / Café / Granola",
       },
       {
-        id: "Gr2",
-        name: "Mangue",
-        price: "3.500",
+        id: "i2",
+        name: "Petit Déj Solo",
+        price: "12.000 DT",
+        ingredients:
+          "Croissant / Eau 0.5L / Jus / Café / Omelette / Pancake ou Gaufre",
       },
       {
-        id: "Gr3",
-        name: "Kiwi & Mangue",
-        price: "3.500",
+        id: "i3",
+        name: "Petit Déj Duo",
+        price: "22.000 DT",
+        ingredients:
+          "Croissant / Eau 1L / Jus / Café / Omelette / Pancake / Gaufre / Boule à boule",
+      },
+    ],
+  },
+  16: {
+    category: "Omelette",
+    icon: iconMap[16],
+    headerImage: img_omelette2,
+    ModalImages: [img_omelette1, img_omelette2, img_omelette3],
+    items: [
+      {
+        id: "i1",
+        name: "Thon",
+        price: "7.000 DT",
+      },
+      {
+        id: "i2",
+        name: "Jambon",
+        price: "6.500 DT",
+      },
+      {
+        id: "i3",
+        name: "Fromage",
+        price: "6.500 DT",
+      },
+      {
+        id: "i4",
+        name: "Salami",
+        price: "6.500 DT",
+      },
+      {
+        id: "i5",
+        name: "Escalope",
+        price: "8.000 DT",
+      },
+    ],
+  },
+  17: {
+    category: "Menu Box & British",
+    icon: iconMap[17],
+    headerImage: img_british,
+    ModalImages: [img_british],
+    items: [
+      {
+        id: "i1",
+        name: "Frites Box Nature",
+        price: "3.000 DT",
+      },
+      {
+        id: "i2",
+        name: "Frites Box Spéciale",
+        price: "5.000 DT",
+      },
+      {
+        id: "i3",
+        name: "British",
+        price: "12.000 DT",
+        ingredients: "Escalope / Fromage Algérienne",
+      },
+    ],
+  },
+  18: {
+    category: "Snacks",
+    icon: iconMap[18],
+    headerImage: img_british,
+    ModalImages: [img_british],
+    items: [
+      {
+        id: "i1",
+        name: "Pizza",
+        price: "3.500 DT",
+      },
+      {
+        id: "i2",
+        name: "Pâté",
+        price: "2.500 DT",
+      },
+      {
+        id: "i3",
+        name: "Burger Cheese",
+        price: "12.000 DT",
+      },
+      {
+        id: "i4",
+        name: "Burger Chicken",
+        price: "10.000 DT",
+      },
+      {
+        id: "i5",
+        name: "Sandwich",
+        price: "4.500 DT",
+      },
+    ],
+  },
+  19: {
+    category: "Tacos",
+    icon: iconMap[19],
+    headerImage: img_wrapH,
+    ModalImages: [img_wrapH, img_wrap1],
+    items: [
+      {
+        id: "i1",
+        name: "Salami ou Jambon",
+        price: "8.500 DT",
+      },
+      {
+        id: "i2",
+        name: "Escalope",
+        price: "11.500 DT",
+      },
+      {
+        id: "i3",
+        name: "Escalope Panée",
+        price: "12.000 DT",
+      },
+      {
+        id: "i4",
+        name: "Shawarma",
+        price: "11.500 DT",
+      },
+      {
+        id: "i5",
+        name: "Viande Hachée",
+        price: "13.000 DT",
+      },
+      {
+        id: "i6",
+        name: "Tacos British x2",
+        price: "19.000 DT",
+      },
+      {
+        id: "i7",
+        name: "Suppléments",
+        price: "",
+        ingredients: "Escalope Panée + Jambon + Omelette",
+      },
+    ],
+  },
+  20: {
+    category: "Salade",
+    icon: iconMap[20],
+    headerImage: img_british,
+    ModalImages: [img_british],
+    items: [
+      {
+        id: "i1",
+        name: "Salade César",
+        price: "10.000 DT",
       },
     ],
   },
