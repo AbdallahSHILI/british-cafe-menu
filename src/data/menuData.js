@@ -7,7 +7,6 @@
 import IconCafe from "../Components/Assets/CaféIcon.svg";
 import IconMilkshake from "../Components/Assets/Milkshake.svg";
 import IconJus from "../Components/Assets/Boissons.svg";
-import IconGranite from "../Components/Assets/Granite.svg";
 import IconMojito from "../Components/Assets/Mojito.svg";
 import IconIceCream from "../Components/Assets/Ice_Cream.svg";
 import IconCrepe from "../Components/Assets/Crepe.svg";
@@ -16,8 +15,6 @@ import IconPancake from "../Components/Assets/Pancake.svg";
 import IconJwajem from "../Components/Assets/Jwajem.svg";
 import IconOmlette from "../Components/Assets/Omlette.svg";
 import IconWaffle from "../Components/Assets/Waffle.svg";
-import IconMalfouf from "../Components/Assets/Malfouf.svg";
-import IconBubble from "../Components/Assets/bubble.svg";
 import IconThee from "../Components/Assets/thee.svg";
 import IconSalad from "../Components/Assets/Salade.svg";
 import IconTacos from "../Components/Assets/Tacos.svg";
@@ -25,18 +22,21 @@ import IconSnacks from "../Components/Assets/Snacks.svg";
 import IconIcedCoffee from "../Components/Assets/IcedCoffee.svg";
 import IconCroissant from "../Components/Assets/Croissant.svg";
 import IconDessert from "../Components/Assets/Dessert.svg";
+import IconSoftDrinks from "../Components/Assets/Soft-Drinks.svg";
 
+import ImageComingSoon from "../Components/Assets/ImageComingSoon.png";
 import IconBreakFast from "../Components/Assets/Petit-déjeuner.svg";
 import img_cafeH from "../Components/Assets/Café.webp";
 import img_cafe1 from "../Components/Assets/Café_img_1.webp";
 import img_cafe2 from "../Components/Assets/Café_img_2.webp";
 import img_cafe3 from "../Components/Assets/Café_img_3.webp";
 import img_iced from "../Components/Assets/iced_Coffe.jpg";
+import img_iced3 from "../Components/Assets/IcedCoffe3.jpg";
+import img_iced2 from "../Components/Assets/IcedCoffe2.jpg";
 import img_jusH from "../Components/Assets/aa.webp";
 import img_jus1 from "../Components/Assets/Jus_img_1.webp";
 import img_jus2 from "../Components/Assets/Jus_img_2.webp";
 import img_jus3 from "../Components/Assets/Jus_img_3.webp";
-import img_granit from "../Components/Assets/granit_img.jpg";
 import img_shakeH from "../Components/Assets/Milkshake_img.webp";
 import img_shake1 from "../Components/Assets/Milkshake_img_1.webp";
 import img_shake2 from "../Components/Assets/Milkshake_img_2.webp";
@@ -44,7 +44,6 @@ import img_shake3 from "../Components/Assets/Milkshake_img_3.webp";
 import img_mojitoH from "../Components/Assets/Mojito.webp";
 import img_mojito2 from "../Components/Assets/Mojito_img_2.webp";
 import img_mojito3 from "../Components/Assets/Mojito_img_3.webp";
-import img_mojitoRed from "../Components/Assets/Mojitou_Red.jpg";
 import img_british from "../Components/Assets/BritishHeader.jpg";
 import img_glace1 from "../Components/Assets/IceCream_yagh_img_1.webp";
 import img_glace2 from "../Components/Assets/IceCream_yagh_img_2.webp";
@@ -52,8 +51,6 @@ import img_glace3 from "../Components/Assets/IceCream_yagh_img_3.webp";
 import img_glace4 from "../Components/Assets/IceCream_img_3.webp";
 import img_crepeH from "../Components/Assets/Crepe_img.webp";
 import img_crepe1 from "../Components/Assets/Crepe_img_1.webp";
-import img_crepe2 from "../Components/Assets/Crepe_img_2.webp";
-import img_crepeThon from "../Components/Assets/Crepe_Thon.jpg";
 import img_gaufreH from "../Components/Assets/Gauffre_img.webp";
 import img_gaufre1 from "../Components/Assets/Gauffre_img_1.webp";
 import img_gaufre2 from "../Components/Assets/Gauffre_img_2.webp";
@@ -66,7 +63,12 @@ import img_omelette2 from "../Components/Assets/omelette2.jpg";
 import img_omelette1 from "../Components/Assets/omelette1.jpg";
 import img_omelette3 from "../Components/Assets/omelette3.jpg";
 import img_wrapH from "../Components/Assets/MalfoufBest.webp";
-import img_wrap1 from "../Components/Assets/Malfouf_img_1.webp";
+import img_tea1 from "../Components/Assets/Tea1.jpg";
+import img_tea2 from "../Components/Assets/Tea2.jpg";
+import img_tea3 from "../Components/Assets/Tea3.jpg";
+import img_croissant1 from "../Components/Assets/Croissant1.jpg";
+import img_croissant2 from "../Components/Assets/Croissant2.jpg";
+import img_croissant3 from "../Components/Assets/Croissant3.jpg";
 
 export const iconMap = {
   1: IconCafe,
@@ -76,7 +78,7 @@ export const iconMap = {
   5: IconJwajem,
   6: IconMilkshake,
   7: IconMojito,
-  8: IconJus,
+  8: IconSoftDrinks,
   9: IconIceCream,
   10: IconCrepe,
   11: IconGaufre,
@@ -92,7 +94,7 @@ export const iconMap = {
 };
 
 export const menuData = {
-  1: {
+  3: {
     category: "Café",
     icon: iconMap[1],
     headerImage: img_cafeH,
@@ -151,11 +153,11 @@ export const menuData = {
       },
     ],
   },
-  2: {
+  4: {
     category: "Thé & Infusions",
     icon: iconMap[2],
-    headerImage: img_cafe3,
-    ModalImages: [img_cafe3],
+    headerImage: img_tea1,
+    ModalImages: [img_tea1, img_tea2, img_tea3],
     items: [
       {
         id: "i1",
@@ -169,11 +171,11 @@ export const menuData = {
       },
     ],
   },
-  3: {
+  5: {
     category: "Iced Coffee",
     icon: iconMap[3],
     headerImage: img_iced,
-    ModalImages: [img_iced],
+    ModalImages: [img_iced, img_iced2, img_iced3],
     items: [
       {
         id: "i1",
@@ -208,7 +210,7 @@ export const menuData = {
       },
     ],
   },
-  4: {
+  17: {
     category: "Jus Naturels",
     icon: iconMap[4],
     headerImage: img_jusH,
@@ -256,11 +258,11 @@ export const menuData = {
       },
     ],
   },
-  5: {
+  10: {
     category: "Jwajem",
     icon: iconMap[5],
-    headerImage: img_granit,
-    ModalImages: [img_granit],
+    headerImage: img_pancakeH,
+    ModalImages: [img_pancakeH],
     items: [
       {
         id: "i1",
@@ -279,7 +281,7 @@ export const menuData = {
       },
     ],
   },
-  6: {
+  18: {
     category: "Smoothies",
     icon: iconMap[6],
     headerImage: img_shakeH,
@@ -297,11 +299,11 @@ export const menuData = {
       },
     ],
   },
-  7: {
+  19: {
     category: "Cocktails",
     icon: iconMap[7],
     headerImage: img_mojitoH,
-    ModalImages: [img_mojitoH, img_mojito2, img_mojito3, img_mojitoRed],
+    ModalImages: [img_mojitoH, img_mojito2, img_mojito3],
     items: [
       {
         id: "i1",
@@ -335,7 +337,7 @@ export const menuData = {
       },
     ],
   },
-  8: {
+  20: {
     category: "Soft Drinks",
     icon: iconMap[8],
     headerImage: img_british,
@@ -358,7 +360,7 @@ export const menuData = {
       },
     ],
   },
-  9: {
+  16: {
     category: "Glaces",
     icon: iconMap[9],
     headerImage: img_glace1,
@@ -416,11 +418,11 @@ export const menuData = {
       },
     },
   },
-  10: {
+  6: {
     category: "Crêpes",
     icon: iconMap[10],
     headerImage: img_crepeH,
-    ModalImages: [img_crepeH, img_crepe1, img_crepe2, img_crepeThon],
+    ModalImages: [img_crepeH, img_crepe1],
     subcategories: {
       chocolat: {
         title: "Sucrée",
@@ -528,7 +530,7 @@ export const menuData = {
       },
     },
   },
-  11: {
+  7: {
     category: "Gaufres",
     icon: iconMap[11],
     headerImage: img_gaufreH,
@@ -573,7 +575,7 @@ export const menuData = {
       },
     ],
   },
-  12: {
+  11: {
     category: "Pancake (3 pièces)",
     icon: iconMap[12],
     headerImage: img_pancakeH,
@@ -608,11 +610,11 @@ export const menuData = {
       },
     ],
   },
-  13: {
+  2: {
     category: "Croissant",
     icon: iconMap[13],
-    headerImage: img_british,
-    ModalImages: [img_british],
+    headerImage: img_croissant1,
+    ModalImages: [img_croissant1, img_croissant2, img_croissant3],
     subcategories: {
       chocolat: {
         title: "Sucré",
@@ -680,7 +682,7 @@ export const menuData = {
       },
     },
   },
-  14: {
+  15: {
     category: "Desserts",
     icon: iconMap[14],
     headerImage: img_british,
@@ -709,11 +711,11 @@ export const menuData = {
       },
     ],
   },
-  15: {
+  1: {
     category: "Petit-Déj",
     icon: iconMap[15],
-    headerImage: img_british,
-    ModalImages: [img_british],
+    headerImage: ImageComingSoon,
+    ModalImages: [ImageComingSoon],
     items: [
       {
         id: "i1",
@@ -737,7 +739,7 @@ export const menuData = {
       },
     ],
   },
-  16: {
+  12: {
     category: "Omelette",
     icon: iconMap[16],
     headerImage: img_omelette2,
@@ -770,7 +772,7 @@ export const menuData = {
       },
     ],
   },
-  17: {
+  9: {
     category: "Menu Box & British",
     icon: iconMap[17],
     headerImage: img_british,
@@ -794,7 +796,7 @@ export const menuData = {
       },
     ],
   },
-  18: {
+  13: {
     category: "Snacks",
     icon: iconMap[18],
     headerImage: img_british,
@@ -827,11 +829,11 @@ export const menuData = {
       },
     ],
   },
-  19: {
+  8: {
     category: "Tacos",
     icon: iconMap[19],
     headerImage: img_wrapH,
-    ModalImages: [img_wrapH, img_wrap1],
+    ModalImages: [img_wrapH],
     items: [
       {
         id: "i1",
@@ -871,7 +873,7 @@ export const menuData = {
       },
     ],
   },
-  20: {
+  14: {
     category: "Salade",
     icon: iconMap[20],
     headerImage: img_british,
