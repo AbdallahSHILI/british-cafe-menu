@@ -23,6 +23,7 @@ import IconIcedCoffee from "../Components/Assets/IcedCoffee.svg";
 import IconCroissant from "../Components/Assets/Croissant.svg";
 import IconDessert from "../Components/Assets/Dessert.svg";
 import IconSoftDrinks from "../Components/Assets/Soft-Drinks.svg";
+import IconBox from "../Components/Assets/Box.svg";
 
 import ImageComingSoon from "../Components/Assets/ImageComingSoon.png";
 import IconBreakFast from "../Components/Assets/Petit-déjeuner.svg";
@@ -71,32 +72,132 @@ import img_croissant2 from "../Components/Assets/Croissant2.jpg";
 import img_croissant3 from "../Components/Assets/Croissant3.jpg";
 
 export const iconMap = {
-  1: IconCafe,
-  2: IconThee,
-  3: IconIcedCoffee,
-  4: IconJus,
-  5: IconJwajem,
-  6: IconMilkshake,
-  7: IconMojito,
-  8: IconSoftDrinks,
-  9: IconIceCream,
-  10: IconCrepe,
-  11: IconGaufre,
-  12: IconPancake,
-  13: IconCroissant,
-  14: IconDessert,
-  15: IconBreakFast,
-  16: IconOmlette,
-  17: IconWaffle,
-  18: IconSnacks,
-  19: IconTacos,
-  20: IconSalad,
+  1: IconBreakFast,
+  2: IconCroissant,
+  3: IconCafe,
+  4: IconThee,
+  5: IconIcedCoffee,
+  6: IconCrepe,
+  7: IconGaufre,
+  8: IconTacos,
+  9: IconBox,
+  10: IconJwajem,
+  11: IconPancake,
+  12: IconOmlette,
+  13: IconSnacks,
+  14: IconSalad,
+  15: IconDessert,
+  16: IconIceCream,
+  17: IconJus,
+  18: IconMilkshake,
+  19: IconMojito,
+  20: IconSoftDrinks,
 };
 
 export const menuData = {
+  1: {
+    category: "Petit-Déj",
+    icon: iconMap[1],
+    headerImage: ImageComingSoon,
+    ModalImages: [ImageComingSoon],
+    items: [
+      {
+        id: "i1",
+        name: "Good Morning",
+        price: "7.000 DT",
+        ingredients: "Croissant nature / Eau 0.5L / Jus / Café / Granola",
+      },
+      {
+        id: "i2",
+        name: "Petit Déj Solo",
+        price: "12.000 DT",
+        ingredients:
+          "Croissant / Eau 0.5L / Jus / Café / Omelette / Pancake ou Gaufre",
+      },
+      {
+        id: "i3",
+        name: "Petit Déj Duo",
+        price: "22.000 DT",
+        ingredients:
+          "Croissant / Eau 1L / Jus / Café / Omelette / Pancake / Gaufre / Boule à boule",
+      },
+    ],
+  },
+  2: {
+    category: "Croissant",
+    icon: iconMap[2],
+    headerImage: img_croissant1,
+    ModalImages: [img_croissant1, img_croissant2, img_croissant3],
+    subcategories: {
+      chocolat: {
+        title: "Sucré",
+        items: [
+          {
+            id: "s1",
+            name: "Croissant Nature",
+            price: "2.000 DT",
+          },
+          {
+            id: "s2",
+            name: "Nutella",
+            price: "6.500 DT",
+          },
+          {
+            id: "s3",
+            name: "Fruits Secs",
+            price: "7.500 DT",
+          },
+          {
+            id: "s4",
+            name: "British",
+            price: "8.500 DT",
+          },
+          {
+            id: "s5",
+            name: "Ice",
+            price: "6.500 DT",
+          },
+          {
+            id: "s6",
+            name: "Suppléments sucrés",
+            price: "",
+            ingredients:
+              "Nutella 3.500 DT / Fruits Secs 3.500 DT / Chocolat 1.500 DT / Boule Glace 1.500 DT",
+          },
+        ],
+      },
+      naturel: {
+        title: "Salé",
+        items: [
+          {
+            id: "s1",
+            name: "Croissant Jambon",
+            price: "6.000 DT",
+          },
+          {
+            id: "s2",
+            name: "Escalope",
+            price: "6.500 DT",
+          },
+          {
+            id: "s3",
+            name: "Escalope Panée",
+            price: "6.500 DT",
+          },
+          {
+            id: "s4",
+            name: "Suppléments salés",
+            price: "",
+            ingredients:
+              "Jambon / Salami 1.500 DT / Frites 1.500 DT / Fromage 1.500 DT",
+          },
+        ],
+      },
+    },
+  },
   3: {
     category: "Café",
-    icon: iconMap[1],
+    icon: iconMap[3],
     headerImage: img_cafeH,
     ModalImages: [img_cafeH, img_cafe1, img_cafe2, img_cafe3],
     items: [
@@ -155,7 +256,7 @@ export const menuData = {
   },
   4: {
     category: "Thé & Infusions",
-    icon: iconMap[2],
+    icon: iconMap[4],
     headerImage: img_tea1,
     ModalImages: [img_tea1, img_tea2, img_tea3],
     items: [
@@ -173,7 +274,7 @@ export const menuData = {
   },
   5: {
     category: "Iced Coffee",
-    icon: iconMap[3],
+    icon: iconMap[5],
     headerImage: img_iced,
     ModalImages: [img_iced, img_iced2, img_iced3],
     items: [
@@ -210,217 +311,9 @@ export const menuData = {
       },
     ],
   },
-  17: {
-    category: "Jus Naturels",
-    icon: iconMap[4],
-    headerImage: img_jusH,
-    ModalImages: [img_jus1, img_jus2, img_jus3],
-    items: [
-      {
-        id: "i1",
-        name: "Orange",
-        price: "3.600 DT",
-      },
-      {
-        id: "i2",
-        name: "Limonade",
-        price: "3.500 DT",
-      },
-      {
-        id: "i3",
-        name: "Kiwi",
-        price: "5.000 DT",
-      },
-      {
-        id: "i4",
-        name: "Banane",
-        price: "6.000 DT",
-      },
-      {
-        id: "i5",
-        name: "Ananas",
-        price: "3.700 DT",
-      },
-      {
-        id: "i6",
-        name: "Mango",
-        price: "3.700 DT",
-      },
-      {
-        id: "i7",
-        name: "Fraise",
-        price: "4.700 DT",
-      },
-      {
-        id: "i8",
-        name: "Framboise",
-        price: "5.000 DT",
-      },
-    ],
-  },
-  10: {
-    category: "Jwajem",
-    icon: iconMap[5],
-    headerImage: img_pancakeH,
-    ModalImages: [img_pancakeH],
-    items: [
-      {
-        id: "i1",
-        name: "Mini",
-        price: "5.500 DT",
-      },
-      {
-        id: "i2",
-        name: "Moyen",
-        price: "7.300 DT",
-      },
-      {
-        id: "i3",
-        name: "Maxi",
-        price: "9.500 DT",
-      },
-    ],
-  },
-  18: {
-    category: "Smoothies",
-    icon: iconMap[6],
-    headerImage: img_shakeH,
-    ModalImages: [img_shake1, img_shake2, img_shake3],
-    items: [
-      {
-        id: "i1",
-        name: "Smoothie",
-        price: "8.000 DT",
-      },
-      {
-        id: "i2",
-        name: "Smoothie Cookies",
-        price: "9.000 DT",
-      },
-    ],
-  },
-  19: {
-    category: "Cocktails",
-    icon: iconMap[7],
-    headerImage: img_mojitoH,
-    ModalImages: [img_mojitoH, img_mojito2, img_mojito3],
-    items: [
-      {
-        id: "i1",
-        name: "Simple",
-        price: "6.500 DT",
-      },
-      {
-        id: "i2",
-        name: "British",
-        price: "9.500 DT",
-      },
-      {
-        id: "i3",
-        name: "Mojito Blue",
-        price: "8.000 DT",
-      },
-      {
-        id: "i4",
-        name: "Verger",
-        price: "6.500 DT",
-      },
-      {
-        id: "i5",
-        name: "Red",
-        price: "8.000 DT",
-      },
-      {
-        id: "i6",
-        name: "Fruit Rouge",
-        price: "8.000 DT",
-      },
-    ],
-  },
-  20: {
-    category: "Soft Drinks",
-    icon: iconMap[8],
-    headerImage: img_british,
-    ModalImages: [img_british],
-    items: [
-      {
-        id: "i1",
-        name: "Water 1L",
-        price: "2.300 DT",
-      },
-      {
-        id: "i2",
-        name: "Water 0.5L",
-        price: "1.400 DT",
-      },
-      {
-        id: "i3",
-        name: "Canette Soda",
-        price: "3.500 DT",
-      },
-    ],
-  },
-  16: {
-    category: "Glaces",
-    icon: iconMap[9],
-    headerImage: img_glace1,
-    ModalImages: [img_glace1, img_glace2, img_glace3, img_glace4],
-    subcategories: {
-      chocolat: {
-        title: "Glaces",
-        items: [
-          {
-            id: "s1",
-            name: "1 Boule",
-            price: "3.000 DT",
-          },
-          {
-            id: "s2",
-            name: "2 Boules",
-            price: "5.000 DT",
-          },
-          {
-            id: "s3",
-            name: "3 Boules",
-            price: "7.000 DT",
-          },
-          {
-            id: "s4",
-            name: "British",
-            price: "10.000 DT",
-          },
-        ],
-      },
-      naturel: {
-        title: "Boule à Boule",
-        items: [
-          {
-            id: "s1",
-            name: "Nutella",
-            price: "9.000 DT",
-          },
-          {
-            id: "s2",
-            name: "Chocolat",
-            price: "7.000 DT",
-          },
-          {
-            id: "s3",
-            name: "Fruits Secs",
-            price: "9.000 DT",
-          },
-          {
-            id: "s4",
-            name: "Ice Tail",
-            price: "9.000 DT",
-          },
-        ],
-      },
-    },
-  },
   6: {
     category: "Crêpes",
-    icon: iconMap[10],
+    icon: iconMap[6],
     headerImage: img_crepeH,
     ModalImages: [img_crepeH, img_crepe1],
     subcategories: {
@@ -532,9 +425,9 @@ export const menuData = {
   },
   7: {
     category: "Gaufres",
-    icon: iconMap[11],
+    icon: iconMap[7],
     headerImage: img_gaufreH,
-    ModalImages: [img_gaufreH, img_gaufre1, img_gaufre2, img_gaufre3],
+    ModalImages: [img_gaufre1, img_gaufre2, img_gaufre3],
     items: [
       {
         id: "i1",
@@ -575,265 +468,11 @@ export const menuData = {
       },
     ],
   },
-  11: {
-    category: "Pancake (3 pièces)",
-    icon: iconMap[12],
-    headerImage: img_pancakeH,
-    ModalImages: [img_pancakeH, img_pancake1, img_pancake2, img_pancake3],
-    items: [
-      {
-        id: "i1",
-        name: "Nutella",
-        price: "9.000 DT",
-      },
-      {
-        id: "i2",
-        name: "Fruits Secs",
-        price: "9.000 DT",
-      },
-      {
-        id: "i3",
-        name: "Chocolat",
-        price: "7.000 DT",
-      },
-      {
-        id: "i4",
-        name: "British",
-        price: "12.000 DT",
-      },
-      {
-        id: "i5",
-        name: "Suppléments sucrés",
-        price: "",
-        ingredients:
-          "Nutella 3.500 DT / Fruits Secs 3.500 DT / Chocolat 1.500 DT / Boule Glace 1.500 DT",
-      },
-    ],
-  },
-  2: {
-    category: "Croissant",
-    icon: iconMap[13],
-    headerImage: img_croissant1,
-    ModalImages: [img_croissant1, img_croissant2, img_croissant3],
-    subcategories: {
-      chocolat: {
-        title: "Sucré",
-        items: [
-          {
-            id: "s1",
-            name: "Croissant Nature",
-            price: "2.000 DT",
-          },
-          {
-            id: "s2",
-            name: "Nutella",
-            price: "6.500 DT",
-          },
-          {
-            id: "s3",
-            name: "Fruits Secs",
-            price: "7.500 DT",
-          },
-          {
-            id: "s4",
-            name: "British",
-            price: "8.500 DT",
-          },
-          {
-            id: "s5",
-            name: "Ice",
-            price: "6.500 DT",
-          },
-          {
-            id: "s6",
-            name: "Suppléments sucrés",
-            price: "",
-            ingredients:
-              "Nutella 3.500 DT / Fruits Secs 3.500 DT / Chocolat 1.500 DT / Boule Glace 1.500 DT",
-          },
-        ],
-      },
-      naturel: {
-        title: "Salé",
-        items: [
-          {
-            id: "s1",
-            name: "Croissant Jambon",
-            price: "6.000 DT",
-          },
-          {
-            id: "s2",
-            name: "Escalope",
-            price: "6.500 DT",
-          },
-          {
-            id: "s3",
-            name: "Escalope Panée",
-            price: "6.500 DT",
-          },
-          {
-            id: "s4",
-            name: "Suppléments salés",
-            price: "",
-            ingredients:
-              "Jambon / Salami 1.500 DT / Frites 1.500 DT / Fromage 1.500 DT",
-          },
-        ],
-      },
-    },
-  },
-  15: {
-    category: "Desserts",
-    icon: iconMap[14],
-    headerImage: img_british,
-    ModalImages: [img_british],
-    items: [
-      {
-        id: "i1",
-        name: "Tiramisu",
-        price: "5.500 DT",
-      },
-      {
-        id: "i2",
-        name: "Cheesecake",
-        price: "7.000 DT",
-      },
-      {
-        id: "i3",
-        name: "Fondant",
-        price: "5.500 DT",
-      },
-      {
-        id: "i4",
-        name: "Gâteau Délice Banane",
-        price: "5.500 DT",
-        ingredients: "Pâte d'amande",
-      },
-    ],
-  },
-  1: {
-    category: "Petit-Déj",
-    icon: iconMap[15],
-    headerImage: ImageComingSoon,
-    ModalImages: [ImageComingSoon],
-    items: [
-      {
-        id: "i1",
-        name: "Good Morning",
-        price: "7.000 DT",
-        ingredients: "Croissant nature / Eau 0.5L / Jus / Café / Granola",
-      },
-      {
-        id: "i2",
-        name: "Petit Déj Solo",
-        price: "12.000 DT",
-        ingredients:
-          "Croissant / Eau 0.5L / Jus / Café / Omelette / Pancake ou Gaufre",
-      },
-      {
-        id: "i3",
-        name: "Petit Déj Duo",
-        price: "22.000 DT",
-        ingredients:
-          "Croissant / Eau 1L / Jus / Café / Omelette / Pancake / Gaufre / Boule à boule",
-      },
-    ],
-  },
-  12: {
-    category: "Omelette",
-    icon: iconMap[16],
-    headerImage: img_omelette2,
-    ModalImages: [img_omelette1, img_omelette2, img_omelette3],
-    items: [
-      {
-        id: "i1",
-        name: "Thon",
-        price: "7.000 DT",
-      },
-      {
-        id: "i2",
-        name: "Jambon",
-        price: "6.500 DT",
-      },
-      {
-        id: "i3",
-        name: "Fromage",
-        price: "6.500 DT",
-      },
-      {
-        id: "i4",
-        name: "Salami",
-        price: "6.500 DT",
-      },
-      {
-        id: "i5",
-        name: "Escalope",
-        price: "8.000 DT",
-      },
-    ],
-  },
-  9: {
-    category: "Menu Box & British",
-    icon: iconMap[17],
-    headerImage: img_british,
-    ModalImages: [img_british],
-    items: [
-      {
-        id: "i1",
-        name: "Frites Box Nature",
-        price: "3.000 DT",
-      },
-      {
-        id: "i2",
-        name: "Frites Box Spéciale",
-        price: "5.000 DT",
-      },
-      {
-        id: "i3",
-        name: "British",
-        price: "12.000 DT",
-        ingredients: "Escalope / Fromage Algérienne",
-      },
-    ],
-  },
-  13: {
-    category: "Snacks",
-    icon: iconMap[18],
-    headerImage: img_british,
-    ModalImages: [img_british],
-    items: [
-      {
-        id: "i1",
-        name: "Pizza",
-        price: "3.500 DT",
-      },
-      {
-        id: "i2",
-        name: "Pâté",
-        price: "2.500 DT",
-      },
-      {
-        id: "i3",
-        name: "Burger Cheese",
-        price: "12.000 DT",
-      },
-      {
-        id: "i4",
-        name: "Burger Chicken",
-        price: "10.000 DT",
-      },
-      {
-        id: "i5",
-        name: "Sandwich",
-        price: "4.500 DT",
-      },
-    ],
-  },
   8: {
     category: "Tacos",
-    icon: iconMap[19],
-    headerImage: img_wrapH,
-    ModalImages: [img_wrapH],
+    icon: iconMap[8],
+    headerImage: ImageComingSoon,
+    ModalImages: [ImageComingSoon],
     items: [
       {
         id: "i1",
@@ -873,9 +512,157 @@ export const menuData = {
       },
     ],
   },
+  9: {
+    category: "Menu Box & British",
+    icon: iconMap[9],
+    headerImage: ImageComingSoon,
+    ModalImages: [ImageComingSoon],
+    items: [
+      {
+        id: "i1",
+        name: "Frites Box Nature",
+        price: "3.000 DT",
+      },
+      {
+        id: "i2",
+        name: "Frites Box Spéciale",
+        price: "5.000 DT",
+      },
+      {
+        id: "i3",
+        name: "British",
+        price: "12.000 DT",
+        ingredients: "Escalope / Fromage Algérienne",
+      },
+    ],
+  },
+  10: {
+    category: "Jwajem",
+    icon: iconMap[10],
+    headerImage: img_pancakeH,
+    ModalImages: [img_pancakeH],
+    items: [
+      {
+        id: "i1",
+        name: "Mini",
+        price: "5.500 DT",
+      },
+      {
+        id: "i2",
+        name: "Moyen",
+        price: "7.300 DT",
+      },
+      {
+        id: "i3",
+        name: "Maxi",
+        price: "9.500 DT",
+      },
+    ],
+  },
+  11: {
+    category: "Pancake (3 pièces)",
+    icon: iconMap[11],
+    headerImage: img_pancakeH,
+    ModalImages: [img_pancakeH, img_pancake1, img_pancake2, img_pancake3],
+    items: [
+      {
+        id: "i1",
+        name: "Nutella",
+        price: "9.000 DT",
+      },
+      {
+        id: "i2",
+        name: "Fruits Secs",
+        price: "9.000 DT",
+      },
+      {
+        id: "i3",
+        name: "Chocolat",
+        price: "7.000 DT",
+      },
+      {
+        id: "i4",
+        name: "British",
+        price: "12.000 DT",
+      },
+      {
+        id: "i5",
+        name: "Suppléments sucrés",
+        price: "",
+        ingredients:
+          "Nutella 3.500 DT / Fruits Secs 3.500 DT / Chocolat 1.500 DT / Boule Glace 1.500 DT",
+      },
+    ],
+  },
+  12: {
+    category: "Omelette",
+    icon: iconMap[12],
+    headerImage: img_omelette2,
+    ModalImages: [img_omelette1, img_omelette2, img_omelette3],
+    items: [
+      {
+        id: "i1",
+        name: "Thon",
+        price: "7.000 DT",
+      },
+      {
+        id: "i2",
+        name: "Jambon",
+        price: "6.500 DT",
+      },
+      {
+        id: "i3",
+        name: "Fromage",
+        price: "6.500 DT",
+      },
+      {
+        id: "i4",
+        name: "Salami",
+        price: "6.500 DT",
+      },
+      {
+        id: "i5",
+        name: "Escalope",
+        price: "8.000 DT",
+      },
+    ],
+  },
+  13: {
+    category: "Snacks",
+    icon: iconMap[13],
+    headerImage: img_british,
+    ModalImages: [img_british],
+    items: [
+      {
+        id: "i1",
+        name: "Pizza",
+        price: "3.500 DT",
+      },
+      {
+        id: "i2",
+        name: "Pâté",
+        price: "2.500 DT",
+      },
+      {
+        id: "i3",
+        name: "Burger Cheese",
+        price: "12.000 DT",
+      },
+      {
+        id: "i4",
+        name: "Burger Chicken",
+        price: "10.000 DT",
+      },
+      {
+        id: "i5",
+        name: "Sandwich",
+        price: "4.500 DT",
+      },
+    ],
+  },
   14: {
     category: "Salade",
-    icon: iconMap[20],
+    icon: iconMap[14],
     headerImage: img_british,
     ModalImages: [img_british],
     items: [
@@ -883,6 +670,220 @@ export const menuData = {
         id: "i1",
         name: "Salade César",
         price: "10.000 DT",
+      },
+    ],
+  },
+  15: {
+    category: "Desserts",
+    icon: iconMap[15],
+    headerImage: img_british,
+    ModalImages: [img_british],
+    items: [
+      {
+        id: "i1",
+        name: "Tiramisu",
+        price: "5.500 DT",
+      },
+      {
+        id: "i2",
+        name: "Cheesecake",
+        price: "7.000 DT",
+      },
+      {
+        id: "i3",
+        name: "Fondant",
+        price: "5.500 DT",
+      },
+      {
+        id: "i4",
+        name: "Gâteau Délice Banane",
+        price: "5.500 DT",
+        ingredients: "Pâte d'amande",
+      },
+    ],
+  },
+  16: {
+    category: "Glaces",
+    icon: iconMap[16],
+    headerImage: img_glace1,
+    ModalImages: [img_glace1, img_glace2, img_glace3, img_glace4],
+    subcategories: {
+      chocolat: {
+        title: "Glaces",
+        items: [
+          {
+            id: "s1",
+            name: "1 Boule",
+            price: "3.000 DT",
+          },
+          {
+            id: "s2",
+            name: "2 Boules",
+            price: "5.000 DT",
+          },
+          {
+            id: "s3",
+            name: "3 Boules",
+            price: "7.000 DT",
+          },
+          {
+            id: "s4",
+            name: "British",
+            price: "10.000 DT",
+          },
+        ],
+      },
+      naturel: {
+        title: "Boule à Boule",
+        items: [
+          {
+            id: "s1",
+            name: "Nutella",
+            price: "9.000 DT",
+          },
+          {
+            id: "s2",
+            name: "Chocolat",
+            price: "7.000 DT",
+          },
+          {
+            id: "s3",
+            name: "Fruits Secs",
+            price: "9.000 DT",
+          },
+          {
+            id: "s4",
+            name: "Ice Tail",
+            price: "9.000 DT",
+          },
+        ],
+      },
+    },
+  },
+  17: {
+    category: "Jus Naturels",
+    icon: iconMap[17],
+    headerImage: img_jusH,
+    ModalImages: [img_jus1, img_jus2, img_jus3],
+    items: [
+      {
+        id: "i1",
+        name: "Orange",
+        price: "3.600 DT",
+      },
+      {
+        id: "i2",
+        name: "Limonade",
+        price: "3.500 DT",
+      },
+      {
+        id: "i3",
+        name: "Kiwi",
+        price: "5.000 DT",
+      },
+      {
+        id: "i4",
+        name: "Banane",
+        price: "6.000 DT",
+      },
+      {
+        id: "i5",
+        name: "Ananas",
+        price: "3.700 DT",
+      },
+      {
+        id: "i6",
+        name: "Mango",
+        price: "3.700 DT",
+      },
+      {
+        id: "i7",
+        name: "Fraise",
+        price: "4.700 DT",
+      },
+      {
+        id: "i8",
+        name: "Framboise",
+        price: "5.000 DT",
+      },
+    ],
+  },
+  18: {
+    category: "Smoothies",
+    icon: iconMap[18],
+    headerImage: img_shakeH,
+    ModalImages: [img_shake1, img_shake2, img_shake3],
+    items: [
+      {
+        id: "i1",
+        name: "Smoothie",
+        price: "8.000 DT",
+      },
+      {
+        id: "i2",
+        name: "Smoothie Cookies",
+        price: "9.000 DT",
+      },
+    ],
+  },
+  19: {
+    category: "Cocktails",
+    icon: iconMap[19],
+    headerImage: img_mojitoH,
+    ModalImages: [img_mojitoH, img_mojito2, img_mojito3],
+    items: [
+      {
+        id: "i1",
+        name: "Simple",
+        price: "6.500 DT",
+      },
+      {
+        id: "i2",
+        name: "British",
+        price: "9.500 DT",
+      },
+      {
+        id: "i3",
+        name: "Mojito Blue",
+        price: "8.000 DT",
+      },
+      {
+        id: "i4",
+        name: "Verger",
+        price: "6.500 DT",
+      },
+      {
+        id: "i5",
+        name: "Red",
+        price: "8.000 DT",
+      },
+      {
+        id: "i6",
+        name: "Fruit Rouge",
+        price: "8.000 DT",
+      },
+    ],
+  },
+  20: {
+    category: "Soft Drinks",
+    icon: iconMap[20],
+    headerImage: img_british,
+    ModalImages: [img_british],
+    items: [
+      {
+        id: "i1",
+        name: "Water 1L",
+        price: "2.300 DT",
+      },
+      {
+        id: "i2",
+        name: "Water 0.5L",
+        price: "1.400 DT",
+      },
+      {
+        id: "i3",
+        name: "Canette Soda",
+        price: "3.500 DT",
       },
     ],
   },
