@@ -7,7 +7,7 @@ const SocialMedia = () => {
   return (
     <div className={styles.socialMediaContainer}>
       <a
-        href="https://www.instagram.com/tasty_rolled_ice_cream/"
+        href="https://www.instagram.com/british_cafe_gabes/"
         target="_blank"
         rel="noopener noreferrer"
         className={styles.socialLink}
@@ -19,7 +19,7 @@ const SocialMedia = () => {
         />
       </a>
       <a
-        href="https://www.facebook.com/TastyGabes"
+        href="facebook.com/britishcafegabes"
         target="_blank"
         rel="noopener noreferrer"
         className={styles.socialLink}
